@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beginner Quiz - Listening Practice</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap');
+
+  :root {
+    /* Premium Dark Theme Variables */
+    --bg-base: #0f1115;      /* Deepest background */
+    --bg-panel: #181a20;     /* Card background */
+    --bg-hover: #2b3139;     /* Subtle hover states */
+    --text-main: #eaecef;    /* Primary text */
+    --text-muted: #848e9c;   /* Secondary text */
+    --accent-primary: #2962ff; /* Sharp, professional blue */
+    --accent-glow: rgba(41, 98, 255, 0.3);
+    --brand-yellow: #f5b041;
+    
+    /* Feedback Colors */
+    --correct: #0ecb81;
+    --correct-bg: rgba(14, 203, 129, 0.1);
+    --incorrect: #f6465d;
+    --incorrect-bg: rgba(246, 70, 93, 0.1);
+    
+    --border-color: #2b3139;
+    --border-radius-lg: 20px;
+    --border-radius-md: 12px;
+    --border-radius-sm: 8px;
+  }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background-color: var(--bg-base); 
+    color: var(--text-main);
+    margin: 0;
+    padding: 20px 10px;
+    display: flex;
+    justify-content: center;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .quiz-app {
+    background: var(--bg-panel);
+    max-width: 850px;
+    width: 100%;
+    border-radius: var(--border-radius-lg);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255,255,255,0.05);
+    padding: 40px 30px;
+    box-sizing: border-box;
+    border: 1px solid var(--border-color);
+  }
+
+  .header {
+    text-align: center;
+    margin-bottom: 35px;
+  }
+
+  .header h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--text-main);
+    margin: 0 0 8px 0;
+    letter-spacing: -0.5px;
+  }
+
+  .header p {
+    font-size: 1.15rem;
+    color: var(--text-muted);
+    font-weight: 600;
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+
+  /* --- HORIZONTAL SCROLLING TABS UX IMPROVEMENT --- */
+  .tabs-container {
+    display: flex;
+    overflow-x: auto;
+    gap: 12px;
+    padding-bottom: 15px;
+    margin-bottom: 30px;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    /* Hide Scrollbar */
+    scrollbar-width: none; 
+    -ms-overflow-style: none;  
+  }
+  
+  .tabs-container::-webkit-scrollbar {
+    display: none; 
+  }
+
+  .tab-btn {
+    flex: 0 0 auto; /* Prevent shrinking */
+    background: var(--bg-base);
+    color: var(--text-muted);
+    border: 1px solid var(--border-color);
+    padding: 10px 20px;
+    border-radius: 30px; /* Pill shape */
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    letter-spacing: 0.5px;
+  }
+
+  .tab-btn.active {
+    background: var(--accent-primary);
+    color: #ffffff;
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 15px var(--accent-glow);
+  }
+
+  .tab-btn:hover:not(.active) {
+    background: var(--bg-hover);
+    color: var(--text-main);
+    border-color: var(--text-muted);
+  }
+
+  .tab-content {
+    display: none;
+    animation: fadeIn 0.5s ease forwards;
+  }
+
+  .tab-content.active {
+    display: block;
+  }
+
+  /* --- AUDIO & SCRIPT STYLES --- */
+  .audio-container {
+    background: var(--bg-base);
+    border-radius: var(--border-radius-md);
+    padding: 20px;
+    margin-bottom: 25px;
+    border: 1px solid var(--border-color);
+    text-align: center;
+  }
+
+  .script-btn {
+    background-color: transparent;
+    color: var(--text-main);
+    border: 1px solid var(--text-muted);
+    padding: 10px 24px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    margin: 15px auto 5px;
+    display: inline-block;
+    transition: all 0.3s ease;
+    border-radius: var(--border-radius-sm);
+  }
+
+  .script-btn:hover {
+    background-color: var(--text-main);
+    color: var(--bg-base);
+  }
+
+  .script-content {
+    display: none;
+    background: rgba(255, 255, 255, 0.02);
+    border-left: 4px solid var(--brand-yellow);
+    padding: 20px 25px;
+    margin: 20px 0 10px 0;
+    border-radius: 0 var(--border-radius-sm) var(--border-radius-sm) 0;
+    font-size: 1.05rem;
+    color: var(--text-main);
+    text-align: left;
+    border-top: 1px solid var(--border-color);
+    border-right: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .script-content.show {
+    display: block;
+    animation: slideDown 0.4s ease;
+  }
+
+  .script-content p { margin: 10px 0; }
+
+  /* --- QUESTIONS STYLES --- */
+  .section-header {
+    display: flex;
+    align-items: center;
+    margin: 40px 0 25px 0;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 15px;
+  }
+
+  .section-badge {
+    background: var(--brand-yellow);
+    color: var(--bg-base);
+    font-weight: 800;
+    padding: 6px 14px;
+    border-radius: var(--border-radius-sm);
+    margin-right: 15px;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .section-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--text-main);
+  }
+
+  .question-card {
+    background: var(--bg-base);
+    border-radius: var(--border-radius-md);
+    padding: 25px;
+    margin-bottom: 20px;
+    border: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  }
+
+  .question-card:hover {
+    border-color: var(--text-muted);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+  }
+
+  .q-text {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 20px;
+    color: var(--text-main);
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  .feedback-icon {
+    margin-left: auto;
+    font-size: 1.4rem;
+  }
+
+  .mc-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+  }
+  
+  .mc-label {
+    display: block;
+    cursor: pointer;
+    background: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    padding: 16px 20px;
+    border-radius: var(--border-radius-sm);
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    transition: all 0.2s ease;
+  }
+
+  .mc-label:hover {
+    background: var(--bg-hover);
+    color: var(--text-main);
+    border-color: var(--text-muted);
+  }
+
+  input[type="radio"] { display: none; }
+
+  /* Feedback States */
+  .mc-label.success {
+    background-color: var(--correct-bg);
+    color: var(--correct);
+    border-color: var(--correct);
+    box-shadow: 0 0 15px rgba(14, 203, 129, 0.15);
+    font-weight: 800;
+  }
+
+  .mc-label.error {
+    background-color: var(--incorrect-bg);
+    color: var(--incorrect);
+    border-color: var(--incorrect);
+    box-shadow: 0 0 15px rgba(246, 70, 93, 0.15);
+  }
+
+  .question-card.success-card { border-color: rgba(14, 203, 129, 0.5); }
+  .question-card.error-card { border-color: rgba(246, 70, 93, 0.5); }
+
+  /* Animations */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes popIn {
+    0% { transform: scale(0.5); opacity: 0; }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+</style>
+</head>
+<body>
+
+<div class="quiz-app">
+  
+  <div class="header">
+    <h1>Beginner Quiz</h1>
+    <p>Listening Practice</p>
+  </div>
+
+  <div class="tabs-container" id="tabsList">
+    <button class="tab-btn active" onclick="openTab(event, 'tab-routine')">1. Routine</button>
+    <button class="tab-btn" onclick="openTab(event, 'tab-plans')">2. Plans</button>
+    <button class="tab-btn" onclick="openTab(event, 'tab-weekend')">3. Weekend</button>
+    <button class="tab-btn" onclick="openTab(event, 'tab-caregiver')">4. Caregiver</button>
+    <button class="tab-btn" onclick="openTab(event, 'tab-nightshift')">5. Night Shift</button>
+    <button class="tab-btn" onclick="openTab(event, 'tab-hospital')">6. Hospital</button>
+    <button class="tab-btn" onclick="openTab(event, 'tab-david')">7. David</button>
+    <button class="tab-btn" onclick="openTab(event, 'tab-family')">8. Family</button>
+    <button class="tab-btn" onclick="openTab(event, 'tab-travel')">9. Travel</button>
+    <button class="tab-btn" onclick="openTab(event, 'tab-supermarket')">10. Supermarket</button>
+    <button class="tab-btn" onclick="openTab(event, 'tab-clinic')">11. Clinic</button>
+    <button class="tab-btn" onclick="openTab(event, 'tab-sandra')">12. Sandra</button>
+    <button class="tab-btn" onclick="openTab(event, 'tab-rachel')">13. Rachel</button>
+    <button class="tab-btn" onclick="openTab(event, 'tab-monica')">14. Monica</button>
+    <button class="tab-btn" onclick="openTab(event, 'tab-andrew')">15. Andrew</button>
+  </div>
+
+  <div id="tab-routine" class="tab-content active">
+    <div class="audio-container">
+      <iframe width="100%" height="166" scrolling="no" frameborder="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A2315834699&color=%232962ff&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=false" style="border-radius: 8px;"></iframe>
+      <button class="script-btn" onclick="toggleScript('script-content-routine')">Toggle Script</button>
+      <div id="script-content-routine" class="script-content">
+        <p>Daniel is happy. He makes plans every day.</p>
+        <p>He wakes up early. He eats breakfast at home. He goes to work. He meets his coworkers in the morning.</p>
+        <p>He drinks coffee before work. He starts his day at 8:00 a.m.</p>
+        <p>On the weekend, he visits his family. He cooks food. He watches TV and relaxes.</p>
+        <p>He goes to the park. He spends time with his friends.</p>
+        <p>Daniel is calm. He has a good routine.</p>
+        <p>He feels good every day. He enjoys his life.</p>
+      </div>
+    </div>
+    <div class="section-header">
+      <div class="section-badge">Part 1</div>
+      <div class="section-title">Daniel’s Daily Routine</div>
+    </div>
+    <div id="multi-choice-1">
+      <div class="question-card" data-correct="b">
+        <div class="q-text">1. What does Daniel do before work? <span class="feedback-icon"></span></div>
+        <div class="mc-options">
+          <label><input type="radio" name="t1q1" value="a"><span class="mc-label">a) He watches TV</span></label>
+          <label><input type="radio" name="t1q1" value="b"><span class="mc-label">b) He drinks coffee</span></label>
+          <label><input type="radio" name="t1q1" value="c"><span class="mc-label">c) He goes to the park</span></label>
+        </div>
+      </div>
+      <div class="question-card" data-correct="b">
+        <div class="q-text">2. When does Daniel start his day? <span class="feedback-icon"></span></div>
+        <div class="mc-options">
+          <label><input type="radio" name="t1q2" value="a"><span class="mc-label">a) At 7:00 a.m.</span></label>
+          <label><input type="radio" name="t1q2" value="b"><span class="mc-label">b) At 8:00 a.m.</span></label>
+          <label><input type="radio" name="t1q2" value="c"><span class="mc-label">c) At 9:00 a.m.</span></label>
+        </div>
+      </div>
+      <div class="question-card" data-correct="c">
+        <div class="q-text">3. What does Daniel do on the weekend? <span class="feedback-icon"></span></div>
+        <div class="mc-options">
+          <label><input type="radio" name="t1q3" value="a"><span class="mc-label">a) He studies all day</span></label>
+          <label><input type="radio" name="t1q3" value="b"><span class="mc-label">b) He works extra hours</span></label>
+          <label><input type="radio" name="t1q3" value="c"><span class="mc-label">c) He visits his family</span></label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-plans" class="tab-content">
+    <div class="audio-container">
+      <iframe width="100%" height="166" scrolling="no" frameborder="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A2315835476&color=%232962ff&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=false" style="border-radius: 8px;"></iframe>
+      <button class="script-btn" onclick="toggleScript('script-content-plans')">Toggle Script</button>
+      <div id="script-content-plans" class="script-content">
+        <p>Sofia is happy. She is gonna make plans for next week.</p>
+        <p>She is gonna wake up early. She is gonna drink coffee. She is gonna go to work. She is gonna meet her boss.</p>
+        <p>She is gonna check her emails. She is gonna start work at 9:00 a.m.</p>
+        <p>On the weekend, she is gonna visit her friends. She is gonna cook dinner. She is gonna watch a movie.</p>
+        <p>She is gonna go to the mall. She is gonna buy new clothes.</p>
+        <p>Sofia is excited. She is gonna have a great week.</p>
+        <p>She is gonna feel happy. She is gonna enjoy her time.</p>
+      </div>
+    </div>
+    <div class="section-header">
+      <div class="section-badge">Part 2</div>
+      <div class="section-title">Sofia’s Plans</div>
+    </div>
+    <div id="multi-choice-2">
+      <div class="question-card" data-correct="b">
+        <div class="q-text">1. What is Sofia gonna do in the morning? <span class="feedback-icon"></span></div>
+        <div class="mc-options">
+          <label><input type="radio" name="t2q1" value="a"><span class="mc-label">a) Go to the mall</span></label>
+          <label><input type="radio" name="t2q1" value="b"><span class="mc-label">b) Drink coffee</span></label>
+          <label><input type="radio" name="t2q1" value="c"><span class="mc-label">c) Watch a movie</span></label>
+        </div>
+      </div>
+      <div class="question-card" data-correct="b">
+        <div class="q-text">2. What is Sofia gonna do at work? <span class="feedback-icon"></span></div>
+        <div class="mc-options">
+          <label><input type="radio" name="t2q2" value="a"><span class="mc-label">a) Cook dinner</span></label>
+          <label><input type="radio" name="t2q2" value="b"><span class="mc-label">b) Check her emails</span></label>
+          <label><input type="radio" name="t2q2" value="c"><span class="mc-label">c) Visit her friends</span></label>
+        </div>
+      </div>
+      <div class="question-card" data-correct="a">
+        <div class="q-text">3. What is Sofia gonna do on the weekend? <span class="feedback-icon"></span></div>
+        <div class="mc-options">
+          <label><input type="radio" name="t2q3" value="a"><span class="mc-label">a) Buy new clothes</span></label>
+          <label><input type="radio" name="t2q3" value="b"><span class="mc-label">b) Go to work</span></label>
+          <label><input type="radio" name="t2q3" value="c"><span class="mc-label">c) Study English</span></label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-weekend" class="tab-content">
+    <div class="audio-container">
+      <iframe width="100%" height="166" scrolling="no" frameborder="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A2315836640&color=%232962ff&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=false" style="border-radius: 8px;"></iframe>
+      <button class="script-btn" onclick="toggleScript('script-content-weekend')">Toggle Script</button>
+      <div id="script-content-weekend" class="script-content">
+        <p>Marco is at home. He is gonna plan his weekend.</p>
+        <p>He is gonna clean his room. He is gonna go to the store. He is gonna buy food. He is gonna cook lunch.</p>
+        <p>He is gonna organize his things. He is gonna wash his clothes.</p>
+        <p>At night, he is gonna watch TV. He is gonna relax and sleep early.</p>
+        <p>He is gonna listen to music. He is gonna call his family.</p>
+        <p>Marco is happy. He is gonna enjoy his weekend.</p>
+        <p>He is gonna feel relaxed. He is gonna have a good time.</p>
+      </div>
+    </div>
+    <div class="section-header">
+      <div class="section-badge">Part 3</div>
+      <div class="section-title">Marco's Weekend Plans</div>
+    </div>
+    <div id="multi-choice-3">
+      <div class="question-card" data-correct="a">
+        <div class="q-text">1. What is Marco gonna do at home? <span class="feedback-icon"></span></div>
+        <div class="mc-options">
+          <label><input type="radio" name="t3q1" value="a"><span class="mc-label">a) Clean his room</span></label>
+          <label><input type="radio" name="t3q1" value="b"><span class="mc-label">b) Go to school</span></label>
+          <label><input type="radio" name="t3q1" value="c"><span class="mc-label">c) Travel</span></label>
+        </div>
+      </div>
+      <div class="question-card" data-correct="b">
+        <div class="q-text">2. What is Marco gonna do at night? <span class="feedback-icon"></span></div>
+        <div class="mc-options">
+          <label><input type="radio" name="t3q2" value="a"><span class="mc-label">a) Study</span></label>
+          <label><input type="radio" name="t3q2" value="b"><span class="mc-label">b) Watch TV</span></label>
+          <label><input type="radio" name="t3q2" value="c"><span class="mc-label">c) Work</span></label>
+        </div>
+      </div>
+      <div class="question-card" data-correct="c">
+        <div class="q-text">3. Who is Marco gonna call? <span class="feedback-icon"></span></div>
+        <div class="mc-options">
+          <label><input type="radio" name="t3q3" value="a"><span class="mc-label">a) His boss</span></label>
+          <label><input type="radio" name="t3q3" value="b"><span class="mc-label">b) His teacher</span></label>
+          <label><input type="radio" name="t3q3" value="c"><span class="mc-label">c) His family</span></label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-caregiver" class="tab-content">
+    <div class="audio-container">
+      <iframe width="100%" height="166" scrolling="no" frameborder="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A2315837615&color=%232962ff&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=false" style="border-radius: 8px;"></iframe>
+      <button class="script-btn" onclick="toggleScript('script-content-caregiver')">Toggle Script</button>
+      <div id="script-content-caregiver" class="script-content">
+        <p>Maria is a caregiver at a nursing home. She starts her day early. She checks on the residents and greets them with a smile.</p>
+        <p>She takes vital signs every morning. She checks blood pressure, oxygen levels, and temperature.</p>
+        <p>Maria also gives insulin to patients who need it. She follows the schedule carefully and writes everything down.</p>
+        <p>She helps residents eat breakfast and makes sure they feel comfortable. She talks to them and listens to their needs.</p>
+        <p>Maria works with care and patience. She always does her best to help others.</p>
+      </div>
+    </div>
+    <div class="section-header">
+      <div class="section-badge">Part 4</div>
+      <div class="section-title">Maria's Morning</div>
+    </div>
+    <div id="multi-choice-4">
+      <div class="question-card" data-correct="b">
+        <div class="q-text">1. What does Maria check every morning? <span class="feedback-icon"></span></div>
+        <div class="mc-options">
+          <label><input type="radio" name="t4q1" value="a"><span class="mc-label">a) Emails</span></label>
+          <label><input type="radio" name="t4q1" value="b"><span class="mc-label">b) Vital signs</span></label>
+          <label><input type="radio" name="t4q1" value="c"><span class="mc-label">c) Clothes</span></label>
+        </div>
+      </div>
+      <div class="question-card" data-correct="c">
+        <div class="q-text">2. What does Maria give to some patients? <span class="feedback-icon"></span></div>
+        <div class="mc-options">
+          <label><input type="radio" name="t4q2" value="a"><span class="mc-label">a) Coffee</span></label>
+          <label><input type="radio" name="t4q2" value="b"><span class="mc-label">b) Medicine</span></label>
+          <label><input type="radio" name="t4q2" value="c"><span class="mc-label">c) Insulin</span></label>
+        </div>
+      </div>
+      <div class="question-card" data-correct="b">
+        <div class="q-text">3. What does Maria do after checking the residents? <span class="feedback-icon"></span></div>
+        <div class="mc-options">
+          <label><input type="radio" name="t4q3" value="a"><span class="mc-label">a) She goes home</span></label>
+          <label><input type="radio" name="t4q3" value="b"><span class="mc-label">b) She helps them eat breakfast</span></label>
+          <label><input type="radio" name="t4q3" value="c"><span class="mc-label">c) She watches TV</span></label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-nightshift" class="tab-content">
+    <div class="audio-container">
+      <iframe width="100%" height="166" scrolling="no" frameborder="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A2316063803&color=%232962ff&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=false" style="border-radius: 8px;"></iframe>
+      <button class="script-btn" onclick="toggleScript('script-content-nightshift')">Toggle Script</button>
+      <div id="script-content-nightshift" class="script-content">
+        <p>John is a caregiver at a small nursing home. He works at night. He checks on the residents every hour.</p>
+        <p>He helps them go to the bathroom and gives them water. He also checks blood pressure and oxygen levels.</p>
+        <p>John writes notes about every patient before the morning shift starts. He also prepares medicine for the residents.</p>
+        <p>Sometimes, he talks to patients who cannot sleep. John enjoys helping residents feel safe at night.</p>
+      </div>
+    </div>
+    <div class="section-header">
+      <div class="section-badge">Part 5</div>
+      <div class="section-title">John's Night Shift</div>
+    </div>
+    <div id="multi-choice-5">
+      <div class="question-card" data-correct="b">
+        <div class="q-text">1. When does John work? <span class="feedback-icon"></span></div>
+        <div class="mc-options">
+          <label><input type="radio" name="t5q1" value="a"><span class="mc-label">a) In the morning</span></label>
+          <label><input type="radio" name="t5q1" value="b"><span class="mc-label">b) At night</span></label>
+          <label><input type="radio" name="t5q1" value="c"><span class="mc-label">c) In the afternoon</span></label>
+        </div>
+      </div>
+      <div class="question-card" data-correct="a">
+        <div class="q-text">2. What does John check? <span class="feedback-icon"></span></div>
+        <div class="mc-options">
+          <label><input type="radio" name="t5q2" value="a"><span class="mc-label">a) Blood pressure and oxygen</span></label>
+          <label><input type="radio" name="t5q2" value="b"><span class="mc-label">b) Cars</span></label>
+          <label><input type="radio" name="t5q2" value="c"><span class="mc-label">c) Computers</span></label>
+        </div>
+      </div>
+      <div class="question-card" data-correct="b">
+        <div class="q-text">3. What does John do before the morning shift? <span class="feedback-icon"></span></div>
+        <div class="mc-options">
+          <label><input type="radio" name="t5q3" value="a"><span class="mc-label">a) He cooks dinner</span></label>
+          <label><input type="radio" name="t5q3" value="b"><span class="mc-label">b) He writes notes</span></label>
+          <label><input type="radio" name="t5q3" value="c"><span class="mc-label">c) He sleeps</span></label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-hospital" class="tab-content">
+    <div class="audio-container">
+      <iframe width="100%" height="166" scrolling="no" frameborder="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A2316065555&color=%232962ff&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=false" style="border-radius: 8px;"></iframe>
+      <button class="script-btn" onclick="toggleScript('script-content-hospital')">Toggle Script</button>
+      <div id="script-content-hospital" class="script-content">
+        <p>Emily works at a hospital. She helps nurses and patients every day.</p>
+        <p>She takes temperatures and helps patients walk. She talks to families and answers simple questions.</p>
+        <p>Emily likes her job because she enjoys helping people. She works with a friendly attitude every day.</p>
+        <p>Her coworkers appreciate her help. Emily always arrives at work on time.</p>
+      </div>
+    </div>
+    <div class="section-header">
+      <div class="section-badge">Part 6</div>
+      <div class="section-title">Emily's Job at the Hospital</div>
+    </div>
+    <div id="multi-choice-6">
+      <div class="question-card" data-correct="b">
+        <div class="q-text">1. Where does Emily work? <span class="feedback-icon"></span></div>
+        <div class="mc-options">
+          <label><input type="radio" name="t6q1" value="a"><span class="mc-label">a) At a school</span></label>
+          <label><input type="radio" name="t6q1" value="b"><span class="mc-label">b) At a hospital</span></label>
+          <label><input type="radio" name="t6q1" value="c"><span class="mc-label">c) At a bank</span></label>
+        </div>
+      </div>
+      <div class="question-card" data-correct="a">
+        <div class="q-text">2. What does Emily take? <span class="feedback-icon"></span></div>
+        <div class="mc-options">
+          <label><input type="radio" name="t6q2" value="a"><span class="mc-label">a) Temperatures</span></label>
+          <label><input type="radio" name="t6q2" value="b"><span class="mc-label">b) Pictures</span></label>
+          <label><input type="radio" name="t6q2" value="c"><span class="mc-label">c) Food orders</span></label>
+        </div>
+      </div>
+      <div class="question-card" data-correct="b">
+        <div class="q-text">3. Why does Emily like her job? <span class="feedback-icon"></span></div>
+        <div class="mc-options">
+          <label><input type="radio" name="t6q3" value="a"><span class="mc-label">a) Because it is easy</span></label>
+          <label><input type="radio" name="t6q3" value="b"><span class="mc-label">b) Because she enjoys helping people</span></label>
+          <label><input type="radio" name="t6q3" value="c"><span class="mc-label">c) Because she works alone</span></label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-david" class="tab-content">
+    <div class="audio-container">
+      <iframe width="100%" height="166" scrolling="no" frameborder="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A2316066566&color=%232962ff&auto_play=false&hide_related=false&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&visual=false" style="border-radius: 8px;"></iframe>
+      <button class="script-btn" onclick="toggleScript('script-content-david')">Toggle Script</button>
+      <div id="script-content-david" class="script-content">
+        <p>David wakes up at 6:00 a.m. every day. He makes breakfast and drinks coffee. After that, he goes to work.</p>
+        <p>He works at a grocery store and helps customers find products. At night, he watches TV and relaxes.</p>
+        <p>Sometimes, he calls his family before dinner. He usually sleeps early. David likes having a simple routine.</p>
+      </div>
+    </div>
+    <div class="section-header">
+      <div class="section-badge">Part 7</div>
+      <div class="section-title">David's Routine</div>
+    </div>
+    <div id="multi-choice-7">
+      <div class="question-card" data-correct="b">
+        <div class="q-text">1. What time does David wake up? <span class="feedback-icon"></span></div>
+        <div class="mc-options">
+          <label><input type="radio" name="t7q1" value="a"><span class="mc-label">a) 5:00 a.m.</span></label>
+          <label><input type="radio" name="t7q1" value="b"><span class="mc-label">b) 6:00 a.m.</span></label>
+          <label><input type="radio" name="t7q1" value="c"><span class="mc-label">c) 7:00 a.m.</span></label>
+        </div>
+      </div>
+      <div class="question-card" data-correct="a">
+        <div class="q-text">2. Where does David work? <span class="feedback-icon"></span></div>
+        <div class="mc-options">
+          <label><input type="radio" name="t7q2" value="a"><span class="mc-label">a) At a grocery store</span></label>
+          <label><input type="radio" name="t7q2" value="b"><span class="mc-label">b) At a hospital</span></label>
+          <label><input type="radio" name="t7q2" value="c"><span class="mc-label">c) At a school</span></label>
+        </div>
+      </div>
+      <div class="question-card" data-correct="c">
+        <div class="q-text">3. What does David do at night? <span class="feedback-icon"></span></div>
+        <div class="mc-options">
+          <label><input type="radio" name="t7q3" value="a"><span class="mc-label">a) He studies</span></label>
+          <label><input type="radio" name="t7q3" value="b"><span class="mc-label">b) He exercises</span></label>
+          <label><input type="radio" name="t7q3" value="c"><span class="mc-label">c) He watches TV</span></label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-family" class="tab-content">
+    <div class="audio-container">
+      <iframe width="100%" height="166" scrolling="no" frameborder="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A2316068360&color=%232962ff&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=false" style="border-radius: 8px;"></iframe>
+      <button class="script-btn" onclick="toggleScript('script-content-family')">Toggle Script</button>
+      <div id="script-content-family" class="script-content">
+        <p>Sofia is gonna visit her family this weekend. She is gonna cook dinner with her mother and watch movies with her sisters.</p>
+        <p>On Sunday, she is gonna go to the park and relax. She is also gonna take pictures with her sisters.</p>
+        <p>Sofia is gonna enjoy her weekend. She is gonna feel very happy with her family.</p>
+      </div>
+    </div>
+    <div class="section-header">
+      <div class="section-badge">Part 8</div>
+      <div class="section-title">Sofia's Family Weekend</div>
+    </div>
+    <div id="multi-choice-8">
+      <div class="question-card" data-correct="b">
+        <div class="q-text">1. Who is Sofia gonna visit? <span class="feedback-icon"></span></div>
+        <div class="mc-options">
+          <label><input type="radio" name="t8q1" value="a"><span class="mc-label">a) Her teacher</span></label>
+          <label><input type="radio" name="t8q1" value="b"><span class="mc-label">b) Her family</span></label>
+          <label><input type="radio" name="t8q1" value="c"><span class="mc-label">c) Her boss</span></label>
+        </div>
+      </div>
+      <div class="question-card" data-correct="c">
+        <div class="q-text">2. What is Sofia gonna cook? <span class="feedback-icon"></span></div>
+        <div class="mc-options">
+          <label><input type="radio" name="t8q2" value="a"><span class="mc-label">a) Breakfast</span></label>
+          <label><input type="radio" name="t8q2" value="b"><span class="mc-label">b) Lunch</span></label>
+          <label><input type="radio" name="t8q2" value="c"><span class="mc-label">c) Dinner</span></label>
+        </div>
+      </div>
+      <div class="question-card" data-correct="a">
+        <div class="q-text">3. What is Sofia gonna do on Sunday? <span class="feedback-icon"></span></div>
+        <div class="mc-options">
+          <label><input type="radio" name="t8q3" value="a"><span class="mc-label">a) Go to the park</span></label>
+          <label><input type="radio" name="t8q3" value="b"><span class="mc-label">b) Go to work</span></label>
+          <label><input type="radio" name="t8q3" value="c"><span class="mc-label">c) Study</span></label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-travel" class="tab-content">
+    <div class="audio-container">
+      <iframe width="100%" height="166" scrolling="no" frameborder="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A2316071669&color=%232962ff&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=false" style="border-radius: 8px;"></iframe>
+      <button class="script-btn" onclick="toggleScript('script-content-travel')">Toggle Script</button>
+      <div id="script-content-travel" class="script-content">
+        <p>Daniel is gonna travel to Florida next month. He is gonna stay in a hotel near the beach. He is gonna swim, eat seafood, and take many pictures.</p>
+        <p>Daniel is excited for his vacation. He is gonna buy souvenirs for his family. He is also gonna visit famous places. Daniel is gonna take many photos during the trip.</p>
+        <p>Daniel is gonna travel with his cousin. They are gonna visit restaurants and walk near the ocean every evening. Daniel thinks the trip is gonna be relaxing and fun.</p>
+      </div>
+    </div>
+    <div class="section-header">
+      <div class="section-badge">Part 9</div>
+      <div class="section-title">Daniel's Trip to Florida</div>
+    </div>
+    <div id="multi-choice-9">
+      <div class="question-card" data-correct="a">
+        <div class="q-text">1. Where is Daniel gonna travel? <span class="feedback-icon"></span></div>
+        <div class="mc-options">
+          <label><input type="radio" name="t9q1" value="a"><span class="mc-label">a) Florida</span></label>
+          <label><input type="radio" name="t9q1" value="b"><span class="mc-label">b) Texas</span></label>
+          <label><input type="radio" name="t9q1" value="c"><span class="mc-label">c) Michigan</span></label>
+        </div>
+      </div>
+      <div class="question-card" data-correct="b">
+        <div class="q-text">2. Where is Daniel gonna stay? <span class="feedback-icon"></span></div>
+        <div class="mc-options">
+          <label><input type="radio" name="t9q2" value="a"><span class="mc-label">a) At a hospital</span></label>
+          <label><input type="radio" name="t9q2" value="b"><span class="mc-label">b) In a hotel</span></label>
+          <label><input type="radio" name="t9q2" value="c"><span class="mc-label">c) At school</span></label>
+        </div>
+      </div>
+      <div class="question-card" data-correct="b">
+        <div class="q-text">3. What is Daniel gonna take? <span class="feedback-icon"></span></div>
+        <div class="mc-options">
+          <label><input type="radio" name="t9q3" value="a"><span class="mc-label">a) Medicine</span></label>
+          <label><input type="radio" name="t9q3" value="b"><span class="mc-label">b) Pictures</span></label>
+          <label><input type="radio" name="t9q3" value="c"><span class="mc-label">c) Tests</span></label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-supermarket" class="tab-content">
+    <div class="audio-container">
+      <iframe width="100%" height="166" scrolling="no" frameborder="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A2316073166&color=%232962ff&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=false" style="border-radius: 8px;"></iframe>
+      <button class="script-btn" onclick="toggleScript('script-content-supermarket')">Toggle Script</button>
+      <div id="script-content-supermarket" class="script-content">
+        <p>Kevin works at a large supermarket. Every morning, he organizes products and helps customers find items.</p>
+        <p>He answers questions and carries boxes when the store gets busy. During lunch, he eats with his coworkers and talks about work.</p>
+        <p>After work, Kevin goes home and cooks dinner for his family. He usually watches TV and listens to music at night. On weekends, he cleans the house and visits his parents.</p>
+        <p>Next weekend, Kevin is gonna help his brother move to a new apartment. He is gonna wake up early and carry furniture all morning. After that, they are gonna eat dinner together.</p>
+      </div>
+    </div>
+    <div class="section-header">
+      <div class="section-badge">Part 10</div>
+      <div class="section-title">Kevin at the Supermarket</div>
+    </div>
+    <div id="multi-choice-10">
+      <div class="question-card" data-correct="b">
+        <div class="q-text">1. What does Kevin do when the supermarket gets busy? <span class="feedback-icon"></span></div>
+        <div class="mc-options">
+          <label><input type="radio" name="t10q1" value="a"><span class="mc-label">a) He leaves work early</span></label>
+          <label><input type="radio" name="t10q1" value="b"><span class="mc-label">b) He carries boxes and helps customers</span></label>
+          <label><input type="radio" name="t10q1" value="c"><span class="mc-label">c) He watches TV</span></label>
+        </div>
+      </div>
+      <div class="question-card" data-correct="b">
+        <div class="q-text">2. What is Kevin gonna do next weekend? <span class="feedback-icon"></span></div>
+        <div class="mc-options">
+          <label><input type="radio" name="t10q2" value="a"><span class="mc-label">a) Move to another city</span></label>
+          <label><input type="radio" name="t10q2" value="b"><span class="mc-label">b) Help his brother move apartments</span></label>
+          <label><input type="radio" name="t10q2" value="c"><span class="mc-label">c) Start a new job</span></label>
+        </div>
+      </div>
+      <div class="question-card" data-correct="c">
+        <div class="q-text">3. What does Kevin usually do at night? <span class="feedback-icon"></span></div>
+        <div class="mc-options">
+          <label><input type="radio" name="t10q3" value="a"><span class="mc-label">a) He studies English</span></label>
+          <label><input type="radio" name="t10q3" value="b"><span class="mc-label">b) He exercises at the gym</span></label>
+          <label><input type="radio" name="t10q3" value="c"><span class="mc-label">c) He watches TV and listens to music</span></label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-clinic" class="tab-content">
+    <div class="audio-container">
+      <iframe width="100%" height="166" scrolling="no" frameborder="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A2316074084&color=%232962ff&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=false" style="border-radius: 8px;"></iframe>
+      <button class="script-btn" onclick="toggleScript('script-content-clinic')">Toggle Script</button>
+      <div id="script-content-clinic" class="script-content">
+        <p>Patricia is a nurse at a clinic. She checks patients every day and gives medicine. She takes blood pressure and oxygen levels before appointments.</p>
+        <p>Patricia works hard and stays organized. She also talks kindly to her patients. Her coworkers trust her very much. Patricia enjoys working at the clinic.</p>
+        <p>Every afternoon, Patricia updates patient records and prepares rooms for the next appointments. She sometimes helps new nurses learn the routine. At the end of the day, she feels proud because she helps many people.</p>
+        <p>Next month, Patricia is gonna take a special medical course. She is gonna learn new techniques and improve her skills. She is also gonna help train new employees at the clinic.</p>
+      </div>
+    </div>
+    <div class="section-header">
+      <div class="section-badge">Part 11</div>
+      <div class="section-title">Patricia at the Clinic</div>
+    </div>
+    <div id="multi-choice-11">
+      <div class="question-card" data-correct="a">
+        <div class="q-text">1. Why do Patricia’s coworkers trust her? <span class="feedback-icon"></span></div>
+        <div class="mc-options">
+          <label><input type="radio" name="t11q1" value="a"><span class="mc-label">a) Because she works hard and stays organized</span></label>
+          <label><input type="radio" name="t11q1" value="b"><span class="mc-label">b) Because she arrives late every day</span></label>
+          <label><input type="radio" name="t11q1" value="c"><span class="mc-label">c) Because she works alone all the time</span></label>
+        </div>
+      </div>
+      <div class="question-card" data-correct="b">
+        <div class="q-text">2. What is Patricia gonna do next month? <span class="feedback-icon"></span></div>
+        <div class="mc-options">
+          <label><input type="radio" name="t11q2" value="a"><span class="mc-label">a) Travel to another country</span></label>
+          <label><input type="radio" name="t11q2" value="b"><span class="mc-label">b) Take a medical course</span></label>
+          <label><input type="radio" name="t11q2" value="c"><span class="mc-label">c) Leave her job</span></label>
+        </div>
+      </div>
+      <div class="question-card" data-correct="b">
+        <div class="q-text">3. What does Patricia do before appointments? <span class="feedback-icon"></span></div>
+        <div class="mc-options">
+          <label><input type="radio" name="t11q3" value="a"><span class="mc-label">a) She prepares food</span></label>
+          <label><input type="radio" name="t11q3" value="b"><span class="mc-label">b) She checks blood pressure and oxygen levels</span></label>
+          <label><input type="radio" name="t11q3" value="c"><span class="mc-label">c) She cleans the parking lot</span></label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-sandra" class="tab-content">
+    <div class="audio-container">
+      <iframe width="100%" height="166" scrolling="no" frameborder="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A2316075533&color=%232962ff&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=false" style="border-radius: 8px;"></iframe>
+      <button class="script-btn" onclick="toggleScript('script-content-sandra')">Toggle Script</button>
+      <div id="script-content-sandra" class="script-content">
+        <p>Sandra lives in Michigan and works as a caregiver. She helps elderly residents every day. She makes breakfast, checks medicine, and talks to the patients.</p>
+        <p>Sandra enjoys helping people and works with kindness. She smiles at the residents every morning. Her patients feel comfortable with her.</p>
+        <p>During the afternoon, Sandra helps residents walk and takes their vital signs. She also writes reports for the nurses and prepares rooms before dinner. Sandra likes her job because she enjoys caring for others.</p>
+        <p>Next month, Sandra is gonna visit her family for a few days. She is gonna relax, cook dinner with her mother, and spend time with her children. After her vacation, she is gonna return to work with more energy.</p>
+      </div>
+    </div>
+    <div class="section-header">
+      <div class="section-badge">Part 12</div>
+      <div class="section-title">Sandra the Caregiver</div>
+    </div>
+    <div id="multi-choice-12">
+      <div class="question-card" data-correct="a">
+        <div class="q-text">1. What does Sandra do before dinner? <span class="feedback-icon"></span></div>
+        <div class="mc-options">
+          <label><input type="radio" name="t12q1" value="a"><span class="mc-label">a) She prepares rooms for the residents</span></label>
+          <label><input type="radio" name="t12q1" value="b"><span class="mc-label">b) She goes shopping</span></label>
+          <label><input type="radio" name="t12q1" value="c"><span class="mc-label">c) She studies at school</span></label>
+        </div>
+      </div>
+      <div class="question-card" data-correct="b">
+        <div class="q-text">2. Why does Sandra like her job? <span class="feedback-icon"></span></div>
+        <div class="mc-options">
+          <label><input type="radio" name="t12q2" value="a"><span class="mc-label">a) Because she wants to travel</span></label>
+          <label><input type="radio" name="t12q2" value="b"><span class="mc-label">b) Because she enjoys caring for others</span></label>
+          <label><input type="radio" name="t12q2" value="c"><span class="mc-label">c) Because she works only on weekends</span></label>
+        </div>
+      </div>
+      <div class="question-card" data-correct="c">
+        <div class="q-text">3. What is Sandra gonna do after her vacation? <span class="feedback-icon"></span></div>
+        <div class="mc-options">
+          <label><input type="radio" name="t12q3" value="a"><span class="mc-label">a) Change jobs</span></label>
+          <label><input type="radio" name="t12q3" value="b"><span class="mc-label">b) Move to another state</span></label>
+          <label><input type="radio" name="t12q3" value="c"><span class="mc-label">c) Return to work with more energy</span></label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-rachel" class="tab-content">
+    <div class="audio-container">
+      <iframe width="100%" height="166" scrolling="no" frameborder="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A2316076310&color=%232962ff&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=false" style="border-radius: 8px;"></iframe>
+      <button class="script-btn" onclick="toggleScript('script-content-rachel')">Toggle Script</button>
+      <div id="script-content-rachel" class="script-content">
+        <p>Rachel is gonna start a new job next week. She is gonna wake up early and take the bus to work. She is gonna meet new coworkers and learn new things. Rachel is also gonna buy new clothes for work. She feels excited about her future job.</p>
+        <p>On her first day, Rachel is gonna bring a notebook and ask many questions. After work, she is gonna call her family and tell them about her experience. She thinks the new job is gonna help her future.</p>
+        <p>Every evening, Rachel studies English because she wants to improve her communication skills. She also practices using computers and writing emails. She hopes her new manager likes her work.</p>
+      </div>
+    </div>
+    <div class="section-header">
+      <div class="section-badge">Part 13</div>
+      <div class="section-title">Rachel's New Job</div>
+    </div>
+    <div id="multi-choice-13">
+      <div class="question-card" data-correct="a">
+        <div class="q-text">1. Why does Rachel study English every evening? <span class="feedback-icon"></span></div>
+        <div class="mc-options">
+          <label><input type="radio" name="t13q1" value="a"><span class="mc-label">a) Because she wants to improve her communication skills</span></label>
+          <label><input type="radio" name="t13q1" value="b"><span class="mc-label">b) Because she wants to become a doctor</span></label>
+          <label><input type="radio" name="t13q1" value="c"><span class="mc-label">c) Because she dislikes her new job</span></label>
+        </div>
+      </div>
+      <div class="question-card" data-correct="b">
+        <div class="q-text">2. What is Rachel gonna bring on her first day? <span class="feedback-icon"></span></div>
+        <div class="mc-options">
+          <label><input type="radio" name="t13q2" value="a"><span class="mc-label">a) A suitcase</span></label>
+          <label><input type="radio" name="t13q2" value="b"><span class="mc-label">b) A notebook</span></label>
+          <label><input type="radio" name="t13q2" value="c"><span class="mc-label">c) A laptop</span></label>
+        </div>
+      </div>
+      <div class="question-card" data-correct="a">
+        <div class="q-text">3. What does Rachel hope about her future job? <span class="feedback-icon"></span></div>
+        <div class="mc-options">
+          <label><input type="radio" name="t13q3" value="a"><span class="mc-label">a) She hopes her manager likes her work</span></label>
+          <label><input type="radio" name="t13q3" value="b"><span class="mc-label">b) She hopes to travel every week</span></label>
+          <label><input type="radio" name="t13q3" value="c"><span class="mc-label">c) She hopes to work fewer hours</span></label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-monica" class="tab-content">
+    <div class="audio-container">
+      <iframe width="100%" height="166" scrolling="no" frameborder="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A2316077471&color=%232962ff&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=false" style="border-radius: 8px;"></iframe>
+      <button class="script-btn" onclick="toggleScript('script-content-monica')">Toggle Script</button>
+      <div id="script-content-monica" class="script-content">
+        <p>Monica stays home on weekends when she wants to relax. She cleans the kitchen, cooks lunch for her family, and watches movies in the afternoon. Sometimes, she talks to her friends on the phone while she drinks coffee.</p>
+        <p>On Saturday evenings, Monica listens to music and organizes her room. On Sunday mornings, she waters her plants and prepares breakfast. She enjoys peaceful weekends because they help her feel calm.</p>
+        <p>Next weekend, Monica is gonna invite her cousins to her house. They are gonna cook dinner together and play board games. Monica is gonna decorate the living room before they arrive.</p>
+      </div>
+    </div>
+    <div class="section-header">
+      <div class="section-badge">Part 14</div>
+      <div class="section-title">Monica's Weekends</div>
+    </div>
+    <div id="multi-choice-14">
+      <div class="question-card" data-correct="a">
+        <div class="q-text">1. Why does Monica enjoy peaceful weekends? <span class="feedback-icon"></span></div>
+        <div class="mc-options">
+          <label><input type="radio" name="t14q1" value="a"><span class="mc-label">a) Because they help her feel calm</span></label>
+          <label><input type="radio" name="t14q1" value="b"><span class="mc-label">b) Because she travels every weekend</span></label>
+          <label><input type="radio" name="t14q1" value="c"><span class="mc-label">c) Because she works all day</span></label>
+        </div>
+      </div>
+      <div class="question-card" data-correct="b">
+        <div class="q-text">2. What are Monica and her cousins gonna do together? <span class="feedback-icon"></span></div>
+        <div class="mc-options">
+          <label><input type="radio" name="t14q2" value="a"><span class="mc-label">a) Study for exams</span></label>
+          <label><input type="radio" name="t14q2" value="b"><span class="mc-label">b) Cook dinner and play board games</span></label>
+          <label><input type="radio" name="t14q2" value="c"><span class="mc-label">c) Go to the hospital</span></label>
+        </div>
+      </div>
+      <div class="question-card" data-correct="a">
+        <div class="q-text">3. What does Monica do on Sunday mornings? <span class="feedback-icon"></span></div>
+        <div class="mc-options">
+          <label><input type="radio" name="t14q3" value="a"><span class="mc-label">a) She waters her plants and prepares breakfast</span></label>
+          <label><input type="radio" name="t14q3" value="b"><span class="mc-label">b) She cleans offices</span></label>
+          <label><input type="radio" name="t14q3" value="c"><span class="mc-label">c) She visits the bank</span></label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-andrew" class="tab-content">
+    <div class="audio-container">
+      <iframe width="100%" height="166" scrolling="no" frameborder="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A2316078122&color=%232962ff&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=false" style="border-radius: 8px;"></iframe>
+      <button class="script-btn" onclick="toggleScript('script-content-andrew')">Toggle Script</button>
+      <div id="script-content-andrew" class="script-content">
+        <p>Andrew works at an office. He answers emails and talks to customers every day. During lunch, he eats with his coworkers. After work, he goes to the gym and exercises. He likes staying healthy and active.</p>
+        <p>Every morning, Andrew checks his schedule before starting work. Sometimes, he has online meetings with clients from different cities. On weekends, he visits friends and relaxes at the park.</p>
+        <p>Next month, Andrew is gonna start a new fitness program. He is gonna exercise more often and eat healthier food. He is also gonna wake up earlier to have more time in the morning.</p>
+      </div>
+    </div>
+    <div class="section-header">
+      <div class="section-badge">Part 15</div>
+      <div class="section-title">Andrew's Routine</div>
+    </div>
+    <div id="multi-choice-15">
+      <div class="question-card" data-correct="a">
+        <div class="q-text">1. What does Andrew sometimes do during work? <span class="feedback-icon"></span></div>
+        <div class="mc-options">
+          <label><input type="radio" name="t15q1" value="a"><span class="mc-label">a) He has online meetings with clients</span></label>
+          <label><input type="radio" name="t15q1" value="b"><span class="mc-label">b) He cooks food for customers</span></label>
+          <label><input type="radio" name="t15q1" value="c"><span class="mc-label">c) He teaches classes</span></label>
+        </div>
+      </div>
+      <div class="question-card" data-correct="b">
+        <div class="q-text">2. What is Andrew gonna change next month? <span class="feedback-icon"></span></div>
+        <div class="mc-options">
+          <label><input type="radio" name="t15q2" value="a"><span class="mc-label">a) His apartment</span></label>
+          <label><input type="radio" name="t15q2" value="b"><span class="mc-label">b) His fitness and eating habits</span></label>
+          <label><input type="radio" name="t15q2" value="c"><span class="mc-label">c) His job location</span></label>
+        </div>
+      </div>
+      <div class="question-card" data-correct="a">
+        <div class="q-text">3. Why does Andrew go to the gym? <span class="feedback-icon"></span></div>
+        <div class="mc-options">
+          <label><input type="radio" name="t15q3" value="a"><span class="mc-label">a) Because he likes staying healthy and active</span></label>
+          <label><input type="radio" name="t15q3" value="b"><span class="mc-label">b) Because his friends force him</span></label>
+          <label><input type="radio" name="t15q3" value="c"><span class="mc-label">c) Because he works there</span></label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // --- SCRIPT TOGGLE LOGIC ---
+  function toggleScript(scriptId) {
+    const scriptBox = document.getElementById(scriptId);
+    if (scriptBox.classList.contains("show")) {
+      scriptBox.classList.remove("show");
+    } else {
+      scriptBox.classList.add("show");
+    }
+  }
+
+  // --- TAB NAVIGATION LOGIC ---
+  function openTab(evt, tabId) {
+    const tabContents = document.getElementsByClassName("tab-content");
+    for (let i = 0; i < tabContents.length; i++) {
+      tabContents[i].style.display = "none";
+      tabContents[i].classList.remove("active");
+    }
+
+    const tabBtns = document.getElementsByClassName("tab-btn");
+    for (let i = 0; i < tabBtns.length; i++) {
+      tabBtns[i].classList.remove("active");
+    }
+
+    document.getElementById(tabId).style.display = "block";
+    document.getElementById(tabId).classList.add("active");
+    evt.currentTarget.classList.add("active");
+    
+    // Smooth scroll the active tab button into view inside the tab bar
+    evt.currentTarget.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+  }
+
+  // --- INSTANT FEEDBACK LOGIC ---
+  function setCorrect(card, element, icon) {
+    element.classList.remove('error');
+    element.classList.add('success');
+    card.classList.remove('error-card');
+    card.classList.add('success-card');
+    icon.textContent = '✅';
+    icon.style.animation = 'popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards';
+  }
+
+  function setIncorrect(card, element, icon) {
+    element.classList.remove('success');
+    element.classList.add('error');
+    card.classList.remove('success-card');
+    card.classList.add('error-card');
+    icon.textContent = '❌';
+    icon.style.animation = 'popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards';
+  }
+
+  const radioInputs = document.querySelectorAll('input[type="radio"]');
+  
+  radioInputs.forEach(radio => {
+    radio.addEventListener('change', function() {
+      const card = this.closest('.question-card');
+      const correctVal = card.dataset.correct.toLowerCase();
+      const userVal = this.value.toLowerCase();
+      const icon = card.querySelector('.feedback-icon');
+      
+      const allLabels = card.querySelectorAll('.mc-label');
+      allLabels.forEach(lbl => lbl.classList.remove('success', 'error'));
+
+      const selectedLabel = this.nextElementSibling;
+
+      if (userVal === correctVal) {
+        setCorrect(card, selectedLabel, icon);
+      } else {
+        setIncorrect(card, selectedLabel, icon);
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
